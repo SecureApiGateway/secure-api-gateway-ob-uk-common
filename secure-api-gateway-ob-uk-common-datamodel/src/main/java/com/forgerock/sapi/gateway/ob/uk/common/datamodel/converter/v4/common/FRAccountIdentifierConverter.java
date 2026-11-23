@@ -105,6 +105,15 @@ public class FRAccountIdentifierConverter {
     }
 
     // FR to OB
+    public static uk.org.openbanking.datamodel.v4.fund.OBCashAccountDebtorWithName toFundOBCashAccountDebtorWithName(FRAccountIdentifier account) {
+        return account == null ? null : new uk.org.openbanking.datamodel.v4.fund.OBCashAccountDebtorWithName()
+                .schemeName(account.getSchemeName())
+                .identification(account.getIdentification())
+                .name(account.getName())
+                .secondaryIdentification(account.getSecondaryIdentification())
+                .proxy(toOBProxy1(account.getProxy()));
+    }
+
     public static OBFundsConfirmationConsent1DataDebtorAccount toOBFundsConfirmationConsent1DataDebtorAccount(FRAccountIdentifier account) {
         return FRModelMapper.map(account, OBFundsConfirmationConsent1DataDebtorAccount.class);
     }

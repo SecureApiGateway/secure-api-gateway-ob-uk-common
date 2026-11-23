@@ -31,6 +31,8 @@ import uk.org.openbanking.datamodel.v4.payment.OBWriteInternationalResponse5Data
 import uk.org.openbanking.datamodel.v4.payment.OBWriteInternationalScheduledResponse6DataRefund;
 import uk.org.openbanking.datamodel.v4.payment.OBWriteInternationalStandingOrderResponse7DataRefund;
 import uk.org.openbanking.datamodel.v4.payment.OBWriteInternationalStandingOrderResponse7DataRefundCreditor;
+import uk.org.openbanking.datamodel.v4.payment.OBDomesticRefundAccount1;
+import uk.org.openbanking.datamodel.v4.payment.OBDomesticRefundAccount1Account;
 import uk.org.openbanking.datamodel.v4.vrp.OBCashAccountDebtorWithName;
 
 /**
@@ -46,6 +48,41 @@ public class FRResponseDataRefundConverter {
 
     public static OBCashAccountDebtorWithName toOBCashAccountDebtorWithName(FRResponseDataRefund refund) {
         return refund == null ? null : toOBCashAccountDebtorWithNameAccount(refund.getAccount());
+    }
+
+    public static OBDomesticRefundAccount1 toOBDomesticRefundAccount1(FRResponseDataRefund refund) {
+        return refund == null ? null : new OBDomesticRefundAccount1()
+                .account(new OBDomesticRefundAccount1Account()
+                        .schemeName(refund.getAccount().getSchemeName())
+                        .identification(refund.getAccount().getIdentification())
+                        .name(refund.getAccount().getName())
+                        .secondaryIdentification(refund.getAccount().getSecondaryIdentification()));
+    }
+
+    public static OBDomesticRefundAccount1 toOBDomesticRefundAccount1(FRInternationalResponseDataRefund refund) {
+        return refund == null ? null : new OBDomesticRefundAccount1()
+                .account(new OBDomesticRefundAccount1Account()
+                        .schemeName(refund.getAccount().getSchemeName())
+                        .identification(refund.getAccount().getIdentification())
+                        .name(refund.getAccount().getName())
+                        .secondaryIdentification(refund.getAccount().getSecondaryIdentification()));
+    }
+
+    public static uk.org.openbanking.datamodel.v4.vrp.OBDomesticRefundAccount1 toOBDomesticVrpRefundAccount1(FRResponseDataRefund refund) {
+        return refund == null ? null : new uk.org.openbanking.datamodel.v4.vrp.OBDomesticRefundAccount1()
+                .account(new uk.org.openbanking.datamodel.v4.vrp.OBDomesticRefundAccount1Account()
+                        .schemeName(refund.getAccount().getSchemeName())
+                        .identification(refund.getAccount().getIdentification())
+                        .name(refund.getAccount().getName())
+                        .secondaryIdentification(refund.getAccount().getSecondaryIdentification()));
+    }
+
+    public static uk.org.openbanking.datamodel.v4.fund.OBCashAccountDebtorWithName toFundOBCashAccountDebtorWithName(FRResponseDataRefund refund) {
+        return refund == null ? null : new uk.org.openbanking.datamodel.v4.fund.OBCashAccountDebtorWithName()
+                .identification(refund.getAccount().getIdentification())
+                .name(refund.getAccount().getName())
+                .schemeName(refund.getAccount().getSchemeName())
+                .secondaryIdentification(refund.getAccount().getSecondaryIdentification());
     }
 
     private static OBCashAccountDebtorWithName toOBCashAccountDebtorWithNameAccount(FRAccountIdentifier account) {

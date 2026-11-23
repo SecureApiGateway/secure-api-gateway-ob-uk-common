@@ -16,7 +16,7 @@
 package com.forgerock.sapi.gateway.ob.uk.common.datamodel.converter.v4.account;
 
 import com.forgerock.sapi.gateway.ob.uk.common.datamodel.account.FRAccountStatusCode;
-import uk.org.openbanking.datamodel.v4.account.OBReadConsentStatus;
+import uk.org.openbanking.datamodel.v4.account.OBInternalConsentStatus1Code;
 
 import java.util.Collections;
 import java.util.HashMap;
@@ -34,7 +34,7 @@ public class FRConsentStatusConverter {
         final Map<String, String> consentStatusTransalations = new HashMap<>();
         consentStatusTransalations.put("AwaitingAuthorisation", "AWAU");
         consentStatusTransalations.put("Authorised", "AUTH");
-        consentStatusTransalations.put("Cancelled", "CAND");
+        consentStatusTransalations.put("Cancelled", "CANC");
         consentStatusTransalations.put("Rejected", "RJCT");
         consentStatusTransalations.put("Expired", "EXPD");
 
@@ -44,22 +44,22 @@ public class FRConsentStatusConverter {
     }
 
     // FR to OB
-    public static OBReadConsentStatus toOBReadConsentStatus(FRAccountStatusCode status) {
+    public static OBInternalConsentStatus1Code toOBReadConsentStatus(FRAccountStatusCode status) {
         if (status == null) {
             return null;
         }
         return switch (status) {
-            case AUTHORISED -> OBReadConsentStatus.AUTH;
-            case AWAITINGAUTHORISATION -> OBReadConsentStatus.AWAU;
-            case CANCELLED -> OBReadConsentStatus.CANC;
-            case EXPIRED -> OBReadConsentStatus.EXPD;
-            default -> OBReadConsentStatus.RJCT;
+            case AUTHORISED -> OBInternalConsentStatus1Code.AUTH;
+            case AWAITINGAUTHORISATION -> OBInternalConsentStatus1Code.AWAU;
+            case CANCELLED -> OBInternalConsentStatus1Code.CANC;
+            case EXPIRED -> OBInternalConsentStatus1Code.EXPD;
+            default -> OBInternalConsentStatus1Code.RJCT;
         };
     }
 
-    public static OBReadConsentStatus toOBReadConsentStatusV4(String consentStatus) {
+    public static OBInternalConsentStatus1Code toOBReadConsentStatusV4(String consentStatus) {
         if (v3tov4ConsentStatus.containsKey(consentStatus)) {
-            return OBReadConsentStatus.fromValue(v3tov4ConsentStatus.get(consentStatus));
+            return OBInternalConsentStatus1Code.fromValue(v3tov4ConsentStatus.get(consentStatus));
         }
         throw new IllegalArgumentException("Unknown consent status: " + consentStatus);
     }
